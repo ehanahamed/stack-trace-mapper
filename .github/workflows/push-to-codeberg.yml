@@ -1,0 +1,19 @@
+name: Push to Codeberg
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "branch to push"
+        required: true
+        default: "main"
+jobs:
+  push_to_codeberg:
+    name: Push to Codeberg
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone from GitHub
+        run: git clone --branch "${{ inputs.branch }}" --single-branch https://github.com/ehanahamed/stack-trace-mapper.git stack-trace-mapper
+      - name: Push to Codeberg
+        run: |
+          cd stack-trace-mapper
+          git push https://ehanahamed:${{ secrets.CODEBERG_TOKEN }}@codeberg.org/ehanahamed/stack-trace-mapper.git "${{ inputs.branch }}" --tags
